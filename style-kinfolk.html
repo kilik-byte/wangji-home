@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>望際回家 · 竹山民宿 · 北歐慢活雜誌風</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#FAF8F5;color:#1A1A18;font-size:14px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;border-bottom:1px solid rgba(26,26,24,.08);position:sticky;top:0;background:rgba(250,248,245,.96);backdrop-filter:blur(10px);z-index:100}
+.nav-logo{font-family:'Noto Serif TC',serif;font-size:14px;font-weight:400;letter-spacing:.12em;color:#1A1A18;text-decoration:none}
+.nav-links{display:flex;gap:2rem}.nav-links a{font-size:11px;letter-spacing:.12em;color:rgba(26,26,24,.45);text-decoration:none;transition:color .2s}.nav-links a:hover{color:#1A1A18}
+.nav-btn{padding:.45rem 1.2rem;background:#1A1A18;color:#FAF8F5;font-size:10px;letter-spacing:.18em;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}.nav-btn:hover{background:#3D3D3A}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:92svh}
+.hero-img{overflow:hidden;position:relative}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img-label{position:absolute;bottom:2rem;left:2rem;font-size:9px;letter-spacing:.3em;color:rgba(250,248,245,.5);writing-mode:vertical-rl;text-orientation:mixed}
+.hero-c{display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem;background:#FAF8F5}
+.hero-issue{font-size:9px;letter-spacing:.4em;color:rgba(26,26,24,.3);margin-bottom:3rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(26,26,24,.08)}
+.hero-h{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,68px);font-weight:300;line-height:1.15;letter-spacing:-.01em;margin-bottom:1.5rem;color:#1A1A18}
+.hero-h em{font-style:italic;color:rgba(26,26,24,.35)}
+.hero-desc{font-size:12px;line-height:2.2;color:rgba(26,26,24,.5);margin-bottom:2.5rem;max-width:320px;letter-spacing:.02em}
+.hero-actions{display:flex;gap:1rem;align-items:center}
+.btn-dark{padding:.7rem 1.8rem;background:#1A1A18;color:#FAF8F5;font-size:11px;letter-spacing:.15em;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;display:inline-block;transition:background .2s}.btn-dark:hover{background:#3D3D3A}
+.btn-text{font-size:11px;letter-spacing:.12em;color:rgba(26,26,24,.4);text-decoration:none;border-bottom:1px solid rgba(26,26,24,.2);padding-bottom:1px;transition:color .2s}.btn-text:hover{color:#1A1A18}
+
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(26,26,24,.08);border-bottom:1px solid rgba(26,26,24,.08)}
+.num-item{padding:2.2rem 2rem;border-right:1px solid rgba(26,26,24,.06)}.num-item:last-child{border-right:none}
+.num-n{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:#1A1A18;line-height:1;margin-bottom:.3rem}
+.num-l{font-size:10px;letter-spacing:.18em;color:rgba(26,26,24,.38)}
+
+.about{padding:6rem 3rem;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:6rem;align-items:start}
+.about-left .sec-label{font-size:9px;letter-spacing:.4em;color:rgba(26,26,24,.3);margin-bottom:1.5rem;text-transform:uppercase}
+.about-left .sec-num{font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:300;color:rgba(26,26,24,.06);line-height:1;margin-top:1rem}
+.about-right .big-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2.5vw,30px);font-weight:300;line-height:1.7;color:#1A1A18;margin-bottom:2.5rem;border-left:2px solid #1A1A18;padding-left:2rem}
+.about-right p{font-size:12px;line-height:2.3;color:rgba(26,26,24,.55);margin-bottom:1.2rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.atag{padding:.3rem .9rem;border:1px solid rgba(26,26,24,.15);font-size:10px;letter-spacing:.1em;color:rgba(26,26,24,.5)}
+
+.full-img{height:55svh;overflow:hidden;position:relative}
+.full-img img,.full-img video{width:100%;height:100%;object-fit:cover;display:block}
+.full-img-caption{position:absolute;bottom:2rem;right:2.5rem;font-size:9px;letter-spacing:.25em;color:rgba(250,248,245,.6);z-index:3}
+.vslide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.vslide.active{opacity:1;pointer-events:auto}
+.vc-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;z-index:4;background:rgba(255,255,255,.82);color:#1A1A18;box-shadow:0 2px 12px rgba(0,0,0,.12);transition:background .3s}
+.vc-arrow:hover{background:#fff}
+.vc-arrow.vc-prev{left:1.4rem}.vc-arrow.vc-next{right:1.4rem}
+.vc-dots{position:absolute;bottom:1.1rem;left:50%;transform:translateX(-50%);display:flex;gap:.5rem;z-index:4}
+.vc-dot{width:8px;height:8px;border-radius:50%;border:none;padding:0;cursor:pointer;background:rgba(255,255,255,.55);box-shadow:0 1px 4px rgba(0,0,0,.2);transition:all .3s}
+.vc-dot.active{background:#fff;width:22px;border-radius:4px}
+
+.exp{padding:5rem 3rem;max-width:1200px;margin:0 auto}
+.exp-hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(26,26,24,.08)}
+.exp-hd-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;letter-spacing:.05em}
+.exp-hd-tag{font-size:9px;letter-spacing:.3em;color:rgba(26,26,24,.3)}
+.exp-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.5rem}
+.exp-card{cursor:pointer}
+.exp-card-img{overflow:hidden;margin-bottom:.9rem}
+.exp-card-img img{width:100%;object-fit:cover;transition:transform .6s}.exp-card:hover .exp-card-img img{transform:scale(1.03)}
+.exp-card.big .exp-card-img{height:360px}
+.exp-card.sm .exp-card-img{height:168px}
+.exp-card-tag{font-size:9px;letter-spacing:.3em;color:rgba(26,26,24,.3);margin-bottom:.4rem}
+.exp-card-title{font-family:'Noto Serif TC',serif;font-size:14px;font-weight:400;letter-spacing:.08em;color:#1A1A18;margin-bottom:.5rem}
+.exp-card-desc{font-size:11px;line-height:1.9;color:rgba(26,26,24,.42)}
+
+.rooms{background:#F2EFE9;padding:5rem 3rem}
+.rooms-hd{text-align:center;margin-bottom:3.5rem}
+.rooms-hd-tag{font-size:9px;letter-spacing:.4em;color:rgba(26,26,24,.3);margin-bottom:.8rem}
+.rooms-hd-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;letter-spacing:.08em}
+.room-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;max-width:900px;margin:0 auto}
+.room-card{background:#FAF8F5;transition:transform .3s}.room-card:hover{transform:translateY(-4px)}
+.room-img{height:220px;overflow:hidden}.room-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.room-card:hover .room-img img{transform:scale(1.04)}
+.room-body{padding:1.5rem 1.8rem 2rem}
+.room-nm{font-family:'Noto Serif TC',serif;font-size:14px;font-weight:400;letter-spacing:.08em;margin-bottom:.3rem}
+.room-cap{font-size:10px;letter-spacing:.15em;color:rgba(26,26,24,.38);margin-bottom:1rem}
+.price-row{display:flex;gap:1.5rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(26,26,24,.06)}
+.pb{display:flex;flex-direction:column}.p-lbl{font-size:9px;letter-spacing:.15em;color:rgba(26,26,24,.35);margin-bottom:.1rem}
+.p-val{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#1A1A18}
+.p-unit{font-size:9px;color:rgba(26,26,24,.35)}
+.room-tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.rtag{padding:.2rem .55rem;border:1px solid rgba(26,26,24,.1);font-size:9px;color:rgba(26,26,24,.45);letter-spacing:.08em}
+
+.cta{padding:6rem 3rem;text-align:center;background:#1A1A18;color:#FAF8F5}
+.cta-eyebrow{font-size:9px;letter-spacing:.5em;color:rgba(250,248,245,.25);margin-bottom:2rem}
+.cta-h{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,48px);font-weight:300;letter-spacing:.1em;margin-bottom:.8rem}
+.cta-sub{font-size:12px;color:rgba(250,248,245,.3);letter-spacing:.15em;margin-bottom:3.5rem}
+.cta-row{display:flex;justify-content:center;gap:4rem;margin-bottom:3rem;flex-wrap:wrap}
+.ci{display:flex;flex-direction:column;gap:.3rem}
+.ci-l{font-size:9px;letter-spacing:.3em;color:rgba(250,248,245,.25)}
+.ci-v{font-size:13px;color:rgba(250,248,245,.7);text-decoration:none;letter-spacing:.05em}
+.ci-s{font-size:9px;color:rgba(250,248,245,.2)}
+.cta-btns{display:flex;gap:1rem;justify-content:center}
+.btn-light{padding:.8rem 2.5rem;background:#FAF8F5;color:#1A1A18;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.2em;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s}.btn-light:hover{background:#E8E4DC}
+.btn-ghost{padding:.8rem 2.5rem;border:1px solid rgba(250,248,245,.2);color:rgba(250,248,245,.5);font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.2em;text-decoration:none;display:inline-block;transition:all .2s}.btn-ghost:hover{border-color:rgba(250,248,245,.5);color:rgba(250,248,245,.8)}
+footer{background:#111110;color:rgba(250,248,245,.18);padding:1.5rem 3rem;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.15em}
+
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr}.hero-img{height:50svh}
+  .hero-c{padding:3rem 1.8rem}.about{grid-template-columns:1fr;gap:2rem;padding:4rem 1.8rem}
+  .exp{padding:4rem 1.8rem}.exp-grid{grid-template-columns:1fr}.exp-card.big .exp-card-img,.exp-card.sm .exp-card-img{height:240px}
+  .rooms{padding:4rem 1.5rem}.room-grid{grid-template-columns:1fr}
+  .numbers{grid-template-columns:repeat(2,1fr)}.num-item{border-bottom:1px solid rgba(26,26,24,.06)}
+  nav{padding:1rem 1.5rem}nav .nav-links{display:none}
+}
+
+/* ── SHARED EXTRA SECTIONS CSS ── */
+.carousel{position:relative;overflow:hidden;background:#EDE9E2}
+.carousel-track{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.carousel-slide{flex:0 0 100%;height:clamp(300px,60vh,560px)}
+.carousel-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;z-index:3;background:rgba(255,255,255,.82);color:#1A1A18;box-shadow:0 2px 12px rgba(0,0,0,.12);transition:background .3s}
+.carousel-arrow:hover{background:#fff}
+.carousel-arrow.prev{left:1.4rem}.carousel-arrow.next{right:1.4rem}
+.carousel-dots{position:absolute;bottom:1.1rem;left:50%;transform:translateX(-50%);display:flex;gap:.5rem;z-index:3}
+.carousel-dot{width:8px;height:8px;border-radius:50%;border:none;padding:0;cursor:pointer;background:rgba(255,255,255,.55);box-shadow:0 1px 4px rgba(0,0,0,.2);transition:all .3s}
+.carousel-dot.active{background:#fff;width:22px;border-radius:4px}
+.s-hd{text-align:center;margin-bottom:2.5rem}
+.s-tag{font-size:10px;letter-spacing:.35em;margin-bottom:.7rem;text-transform:uppercase}
+.s-title{font-size:20px;font-weight:300;letter-spacing:.12em;line-height:1.5}
+.section-booking{padding:3.5rem 2.5rem;max-width:1100px;margin:0 auto}
+.b-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:1.4rem}
+.b-card{padding:1.5rem;border-top:2px solid currentColor}
+.b-card-title{font-size:10px;letter-spacing:.3em;margin-bottom:.9rem;text-transform:uppercase}
+.b-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.b-list li{font-size:11px;line-height:1.9;padding-left:.9rem;position:relative}.b-list li::before{content:'·';position:absolute;left:0}
+.b-list strong{font-weight:500}
+.b-bank{padding:1.4rem 2rem;display:flex;gap:3rem;align-items:center;flex-wrap:wrap;margin-top:1.4rem}
+.b-bank-title{font-size:10px;letter-spacing:.25em;margin-bottom:.7rem}
+.b-bank-rows{display:flex;flex-direction:column;gap:.4rem}
+.b-bank-row{display:flex;gap:.8rem;font-size:11px}
+.bk{min-width:52px;font-size:10px}.bv{font-size:11px}
+.b-bank-note{font-size:11px;line-height:2}.b-bank-note a{text-decoration:none}
+.section-notice{padding:2.5rem 2.5rem}
+.n-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;max-width:1100px;margin:.8rem auto 0}
+.n-item{display:flex;gap:.6rem;align-items:flex-start;padding:.85rem 1rem}
+.n-icon{font-size:13px;flex-shrink:0}.n-text{font-size:11px;line-height:1.85}
+.section-nearby{padding:3.5rem 0}
+.nb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.nb-card{position:relative;height:200px;overflow:hidden;cursor:pointer}
+.nb-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.72);transition:transform .5s,filter .5s}
+.nb-card:hover img{transform:scale(1.06);filter:brightness(.55)}
+.nb-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.1rem;color:white}
+.nb-nm{font-size:13px;letter-spacing:.08em;margin-bottom:.2rem}.nb-ds{font-size:10px;opacity:.55}
+.section-traffic{padding:3.5rem 2.5rem}.traffic-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:start}
+.traffic-title{font-size:20px;font-weight:300;letter-spacing:.12em;line-height:1.6;margin:1rem 0 1.2rem}
+.traffic-p{font-size:12px;line-height:2.1;margin-bottom:1rem}
+.traffic-tip{border-left:2px solid currentColor;padding:.8rem 1rem;font-size:11px;line-height:1.9}
+.route-steps{display:flex;flex-direction:column}
+.route-step{display:flex;gap:.9rem;align-items:flex-start}
+.sline{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.sdot{width:8px;height:8px;border-radius:50%;margin-top:.3rem}
+.scon{width:1px;flex:1;min-height:28px}
+.route-step:last-child .scon{display:none}
+.sc{padding-bottom:1.1rem}
+.st{font-size:12px;font-weight:500;margin-bottom:.15rem}.sd{font-size:11px;line-height:1.8}
+@media(max-width:768px){
+  .carousel-arrow{display:none}.carousel-slide{height:clamp(240px,42vh,360px)}
+  .b-grid{grid-template-columns:1fr}.section-booking{padding:3rem 1.4rem}
+  .n-grid{grid-template-columns:1fr 1fr}.section-notice{padding:2rem 1.4rem}
+  .nb-grid{grid-template-columns:repeat(2,1fr)}.section-nearby{padding:3rem 0}
+  .traffic-inner{grid-template-columns:1fr}.section-traffic{padding:3rem 1.4rem}
+}
+
+/* Kinfolk theme for extra sections */
+.section-booking{background:#FAF8F5;padding:4rem 3rem}
+.section-booking .s-tag{color:rgba(26,26,24,.3)}
+.section-booking .s-title{color:#1A1A18}
+.b-card{background:white;border-color:#1A1A18}
+.b-card-title{color:rgba(26,26,24,.4)}
+.b-list li{color:rgba(26,26,24,.5)}
+.b-list li::before{color:rgba(26,26,24,.3)}
+.b-list strong{color:#1A1A18}
+.b-bank{background:#1A1A18}
+.b-bank-title{color:rgba(250,248,245,.3)}
+.bk{color:rgba(250,248,245,.35)}
+.bv{color:rgba(250,248,245,.7)}
+.b-bank-note{color:rgba(250,248,245,.3)}
+.b-bank-note a{color:rgba(250,248,245,.6)}
+.section-notice{background:#F2EFE9;padding:3rem}
+.section-notice .s-tag{color:rgba(26,26,24,.3)}
+.section-notice .s-title{color:#1A1A18}
+.n-item{background:white}
+.n-text{color:rgba(26,26,24,.5)}
+.section-nearby{background:#1A1A18}
+.section-nearby .s-tag{color:rgba(250,248,245,.3)}
+.section-nearby .s-title{color:rgba(250,248,245,.6)}
+.section-traffic{background:#FAF8F5;padding:4rem 3rem}
+.section-traffic .s-tag{color:rgba(26,26,24,.3)}
+.traffic-title{color:#1A1A18}
+.traffic-p{color:rgba(26,26,24,.5)}
+.traffic-tip{border-color:rgba(26,26,24,.2);color:rgba(26,26,24,.45);background:rgba(26,26,24,.03)}
+.sdot{background:#1A1A18}
+.scon{background:rgba(26,26,24,.1)}
+.st{color:#1A1A18}
+.sd{color:rgba(26,26,24,.45)}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="#">望際回家</a>
+  <div class="nav-links"><a href="#about">關於</a><a href="#exp">景觀</a><a href="#rooms">房型</a><a href="#booking">訂房</a><a href="#nearby">景點</a></div>
+  <button class="nav-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">立即訂房</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-img">
+    <img src="images/風景/IMG_7438.JPG" alt="望際回家山景"/>
+    <span class="hero-img-label">WANGJI HOME · ZHUSHAN</span>
+  </div>
+  <div class="hero-c">
+    <div class="hero-issue">Vol. 01　·　南投竹山　·　海拔 1,000M</div>
+    <h1 class="hero-h">城市快轉，<br/><em>山上</em><br/>暫停。</h1>
+    <p class="hero-desc">沒有計畫的週末，上山就對了。位在竹山天梯山腰，180 度無遮蔽景觀，讓你什麼都不做，也是一種抵達。</p>
+    <div class="hero-actions">
+      <a href="#rooms" class="btn-dark">探索房型</a>
+      <a href="#about" class="btn-text">認識民宿</a>
+    </div>
+  </div>
+</section>
+
+<div class="numbers">
+  <div class="num-item"><div class="num-n">180°</div><div class="num-l">無遮蔽環景視野</div></div>
+  <div class="num-item"><div class="num-n">5</div><div class="num-l">縣市一望可及</div></div>
+  <div class="num-item"><div class="num-n">1,000</div><div class="num-l">公尺海拔高度</div></div>
+  <div class="num-item"><div class="num-n">25°C</div><div class="num-l">夏季舒適山溫</div></div>
+</div>
+
+<section class="about" id="about">
+  <div class="about-left">
+    <div class="sec-label">About</div>
+    <div class="sec-num">01</div>
+  </div>
+  <div class="about-right">
+    <div class="big-quote">「群山之間，一望無際，住了就忘記回家。」</div>
+    <p>位在南投縣竹山鎮天梯附近，海拔約 1,000 公尺的望際回家，坐擁 180 度無遮蔽的百萬景色。天晴時能遠眺台中、彰化、南投、雲林、嘉義五個縣市，晴好時甚至可見西海岸與澎湖。</p>
+    <p>此地又被稱為「觀海坪」。夜幕低垂後點點燈火閃爍令人心醉，清晨更可欣賞雲霧翻騰的壯觀景緻。山上氣溫比平地低約 5 度，夏季無需開冷氣，徐風沁涼怡人。</p>
+    <div class="tag-row"><span class="atag">停車場</span><span class="atag">無線上網</span><span class="atag">景觀陽台</span><span class="atag">景觀餐廳</span><span class="atag">木質裝潢</span><span class="atag">冷暖空調</span><span class="atag">含早餐</span></div>
+  </div>
+</section>
+
+<div class="full-img vcarousel" id="cineCarousel">
+  <div class="vslide active">
+    <video muted playsinline preload="auto" poster="images/video/yunhai-poster.jpg">
+      <source src="images/video/yunhai.mp4" type="video/mp4">
+      <img src="images/風景/IMG_0574.JPG" alt="雲海翻騰"/>
+    </video>
+    <span class="full-img-caption">雲海翻騰．實景影像　CLOUD SEA</span>
+  </div>
+  <div class="vslide">
+    <video muted playsinline preload="metadata" poster="images/video/xiyang-1-poster.jpg">
+      <source src="images/video/xiyang-1.mp4" type="video/mp4">
+    </video>
+    <span class="full-img-caption">日落金光．實景影像　GOLDEN HOUR</span>
+  </div>
+  <div class="vslide">
+    <video muted playsinline preload="metadata" poster="images/video/xiyang-2-poster.jpg">
+      <source src="images/video/xiyang-2.mp4" type="video/mp4">
+    </video>
+    <span class="full-img-caption">暮色雲層．實景影像　SUNSET</span>
+  </div>
+  <button class="vc-arrow vc-prev" aria-label="上一段影片">&#8249;</button>
+  <button class="vc-arrow vc-next" aria-label="下一段影片">&#8250;</button>
+  <div class="vc-dots"></div>
+</div>
+
+<section class="exp" id="exp">
+  <div class="exp-hd">
+    <div class="exp-hd-title">三種時光</div>
+    <div class="exp-hd-tag">EXPERIENCE · 02</div>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card big">
+      <div class="exp-card-img"><img src="images/風景/IMG_9044.JPG" alt="晨霧雲海"/></div>
+      <div class="exp-card-tag">MORNING · 清晨</div>
+      <div class="exp-card-title">晨霧雲海</div>
+      <div class="exp-card-desc">清晨雲霧翻騰追逐，冬季尤其動人，感受雲霧繚繞的靜謐山居時光。</div>
+    </div>
+    <div>
+      <div class="exp-card sm" style="margin-bottom:1.5rem">
+        <div class="exp-card-img"><img src="images/風景/IMG_4516.JPG" alt="繁星夜景"/></div>
+        <div class="exp-card-tag">NIGHT · 夜晚</div>
+        <div class="exp-card-title">繁星夜景</div>
+        <div class="exp-card-desc">五縣市萬家燈火與繁星交織，揮灑美麗星海。</div>
+      </div>
+      <div class="exp-card sm">
+        <div class="exp-card-img"><img src="images/風景/IMG_4419.JPG" alt="百萬平原"/></div>
+        <div class="exp-card-tag">DAY · 白天</div>
+        <div class="exp-card-title">百萬平原</div>
+        <div class="exp-card-desc">晴好時遠眺五縣市，又稱「觀海坪」。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="rooms-hd"><div class="rooms-hd-tag">ROOMS · 03</div><div class="rooms-hd-title">住宿空間</div></div>
+  <div class="room-grid">
+    <div class="room-card">
+      <div class="room-img"><img src="images/2人房/20240512_151837.jpg" alt="雲海景觀雙人房"/></div>
+      <div class="room-body">
+        <div class="room-nm">雲海景觀雙人房</div>
+        <div class="room-cap">1~2 人　·　一大床　·　景觀陽台</div>
+        <div class="price-row">
+          <div class="pb"><span class="p-lbl">平日</span><span class="p-val">2,600 <span class="p-unit">元起</span></span></div>
+          <div class="pb"><span class="p-lbl">假日</span><span class="p-val">3,600 <span class="p-unit">元起</span></span></div>
+        </div>
+        <div class="room-tags"><span class="rtag">景觀陽台</span><span class="rtag">木質裝潢</span><span class="rtag">液晶電視</span><span class="rtag">冷暖空調</span><span class="rtag">含早餐</span></div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img"><img src="images/4人房/20240512_152236.jpg" alt="雲海景觀四人房"/></div>
+      <div class="room-body">
+        <div class="room-nm">雲海景觀四人房</div>
+        <div class="room-cap">3~4 人　·　二大床　·　景觀陽台</div>
+        <div class="price-row">
+          <div class="pb"><span class="p-lbl">平日</span><span class="p-val">3,600 <span class="p-unit">元起</span></span></div>
+          <div class="pb"><span class="p-lbl">假日</span><span class="p-val">4,600 <span class="p-unit">元起</span></span></div>
+        </div>
+        <div class="room-tags"><span class="rtag">景觀陽台</span><span class="rtag">獨立衛浴</span><span class="rtag">液晶電視</span><span class="rtag">冷暖空調</span><span class="rtag">含早餐</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO CAROUSEL -->
+<div class="carousel" id="psCarousel">
+  <div class="carousel-track">
+    <div class="carousel-slide"><img src="images/公共區域/IMG_6364.JPG" alt="公共空間"/></div>
+    <div class="carousel-slide"><img src="images/風景/IMG_4516.JPG" alt="夕陽"/></div>
+    <div class="carousel-slide"><img src="images/風景/IMG_9044.JPG" alt="雲海"/></div>
+    <div class="carousel-slide"><img src="images/風景/IMG_0574.JPG" alt="平原"/></div>
+    <div class="carousel-slide"><img src="images/2人房/20240512_151837.jpg" alt="雙人房"/></div>
+    <div class="carousel-slide"><img src="images/4人房/IMG_4465.JPG" alt="四人房"/></div>
+  </div>
+  <button class="carousel-arrow prev" aria-label="上一張">&#8249;</button>
+  <button class="carousel-arrow next" aria-label="下一張">&#8250;</button>
+  <div class="carousel-dots"></div>
+</div>
+
+<!-- BOOKING INFO -->
+<section id="booking" class="section-booking">
+  <div class="s-hd"><div class="s-tag">RESERVATION · 訂房資訊</div><h2 class="s-title">預約你的山居時光</h2></div>
+  <div class="b-grid">
+    <div class="b-card"><div class="b-card-title">入退房時間</div>
+      <ul class="b-list">
+        <li><strong>入房</strong>：下午 14:00 以後</li>
+        <li><strong>退房</strong>：上午 11:00 以前</li>
+        <li>超時退房，每人加收 300 元/小時</li>
+        <li><strong>訂房電話</strong>：每日 09:00 ~ 22:00</li>
+      </ul>
+    </div>
+    <div class="b-card"><div class="b-card-title">訂房流程</div>
+      <ul class="b-list">
+        <li>電話確認後，3日內預付 <strong>房價 50% 訂金</strong></li>
+        <li>ATM 匯款後，來電告知帳號後五碼確認</li>
+        <li>餘款於入住時繳清；攜帶身分證件登記</li>
+        <li>更改日期請於 7 日前通知，可保留三個月</li>
+        <li>颱風地震等天災，可退訂金或擇期入住</li>
+      </ul>
+    </div>
+    <div class="b-card"><div class="b-card-title">房價說明</div>
+      <ul class="b-list">
+        <li><strong>平日</strong>：週日至週五</li>
+        <li><strong>假日</strong>：週六、國定假日、連假</li>
+        <li>春節、暑假、寒假依定價計費</li>
+        <li>可另外加購晚餐，訂房時預訂</li>
+        <li>所有房型<strong>均附贈早餐</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="b-bank">
+    <div><div class="b-bank-title">ATM 匯款資訊</div>
+      <div class="b-bank-rows">
+        <div class="b-bank-row"><span class="bk">銀行代號</span><span class="bv">006 合作金庫</span></div>
+        <div class="b-bank-row"><span class="bk">匯款分行</span><span class="bv">合作金庫竹山分行</span></div>
+        <div class="b-bank-row"><span class="bk">帳　　號</span><span class="bv">0251-717-038331</span></div>
+        <div class="b-bank-row"><span class="bk">戶　　名</span><span class="bv">望際回家</span></div>
+      </div>
+    </div>
+    <div class="b-bank-note">匯款後請致電確認<br><a href="tel:049-2841229">049-2841229</a>　或　<a href="tel:0966581873">0966-581873</a></div>
+  </div>
+</section>
+
+<!-- NOTICE -->
+<section class="section-notice">
+  <div class="s-hd"><div class="s-tag">NOTICE · 住宿注意事項</div><h2 class="s-title">入住前請先閱讀</h2></div>
+  <div class="n-grid">
+    <div class="n-item"><span class="n-icon">🚫</span><span class="n-text">房內禁止烹飪、燒烤，以維護住宿安全</span></div>
+    <div class="n-item"><span class="n-icon">🐾</span><span class="n-text">禁止攜帶寵物入住，敬請見諒</span></div>
+    <div class="n-item"><span class="n-icon">🚬</span><span class="n-text">室內禁止飲酒、吸煙、嚼檳榔</span></div>
+    <div class="n-item"><span class="n-icon">🔕</span><span class="n-text">晚上 10:00 後請勿大聲喧嘩；違者有權要求退房且不退費</span></div>
+    <div class="n-item"><span class="n-icon">🪪</span><span class="n-text">入住時請出示身分證件登記，並繳清餘款</span></div>
+    <div class="n-item"><span class="n-icon">💼</span><span class="n-text">個人貴重物品請隨身攜帶並妥善保管，遺失恕不負責</span></div>
+  </div>
+</section>
+
+<!-- NEARBY -->
+<section id="nearby" class="section-nearby">
+  <div class="s-hd"><div class="s-tag">NEARBY · 鄰近景點</div><h2 class="s-title">出發探索竹山</h2></div>
+  <div class="nb-grid">
+    <div class="nb-card"><img src="images/nearby/tianTi.jpg" alt="竹山天梯"/><div class="nb-ov"><div class="nb-nm">竹山天梯</div><div class="nb-ds">梯子吊橋 · 車程約 10 分</div></div></div>
+    <div class="nb-card"><img src="images/nearby/shanLinXi.jpg" alt="杉林溪"/><div class="nb-ov"><div class="nb-nm">杉林溪</div><div class="nb-ds">松瀧岩・玻璃花坊 · 車程約 30 分</div></div></div>
+    <div class="nb-card"><img src="images/nearby/ziNanGong.jpg" alt="紫南宮"/><div class="nb-ov"><div class="nb-nm">紫南宮</div><div class="nb-ds">求財金聖地 · 車程約 15 分</div></div></div>
+    <div class="nb-card"><img src="images/nearby/youShan.jpg" alt="軟鞍八卦茶園"/><div class="nb-ov"><div class="nb-nm">軟鞍八卦茶園</div><div class="nb-ds">竹山知名茶園景觀 · 車程約 20 分</div></div></div>
+  </div>
+</section>
+
+<!-- TRAFFIC -->
+<section id="traffic" class="section-traffic">
+  <div class="traffic-inner">
+    <div class="traffic-left">
+      <div class="s-tag">TRAFFIC · 交通指引</div>
+      <h2 class="traffic-title">前往<br/>望際回家</h2>
+      <p class="traffic-p">民宿位於竹山市區往山上約 20~30 分鐘車程，夜間山路彎道多且路燈少，建議白天進山，或提前備好零食飲品上山。</p>
+      <div class="traffic-tip">📍 南投縣竹山鎮田子里大林巷 16-39 號<br/>🗺️ 搜尋「望際回家」即可導航</div>
+    </div>
+    <div class="route-steps">
+      <div class="route-step"><div class="sline"><div class="sdot"></div><div class="scon"></div></div><div class="sc"><div class="st">國道三號 · 竹山南雲交流道</div><div class="sd">下高速公路後，左轉走台三線，往竹山市區方向行駛</div></div></div>
+      <div class="route-step"><div class="sline"><div class="sdot"></div><div class="scon"></div></div><div class="sc"><div class="st">竹筍地標三角圓環（台三線 234K）</div><div class="sd">於五叉路口右轉自強路（萊爾富超商旁那條路）</div></div></div>
+      <div class="route-step"><div class="sline"><div class="sdot"></div><div class="scon"></div></div><div class="sc"><div class="st">直行約 1 公里後右轉頂林路</div><div class="sd">在台灣彩券處右轉接頂林路（投49線）直行上山</div></div></div>
+      <div class="route-step"><div class="sline"><div class="sdot"></div><div class="scon"></div></div><div class="sc"><div class="st">經頂林派出所 · 投49＋6K 右轉過紅橋</div><div class="sd">接投49-1 繼續往山上行駛</div></div></div>
+      <div class="route-step"><div class="sline"><div class="sdot"></div></div><div class="sc"><div class="st">山路約 7 公里後抵達</div><div class="sd">看到「望際回家」招牌即到達，全程約 20~30 分鐘</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="cta-eyebrow">RESERVATION · 04</div>
+  <h2 class="cta-h">準備好回家了嗎？</h2>
+  <p class="cta-sub">The mountain is waiting for you.</p>
+  <div class="cta-row">
+    <div class="ci"><span class="ci-l">室內電話</span><a href="tel:049-2841229" class="ci-v">049-2841229</a><span class="ci-s">每日 09:00 ~ 22:00</span></div>
+    <div class="ci"><span class="ci-l">手機</span><a href="tel:0966581873" class="ci-v">0966-581873</a><span class="ci-s">每日 09:00 ~ 22:00</span></div>
+    <div class="ci"><span class="ci-l">地址</span><span class="ci-v">南投縣竹山鎮田子里</span><span class="ci-s">大林巷 16-39 號</span></div>
+  </div>
+  <div class="cta-btns">
+    <a href="tel:0966581873" class="btn-light">立即電話訂房</a>
+    <a href="https://line.naver.jp/ti/p/~0966581873" target="_blank" class="btn-ghost">LINE 聯絡</a>
+  </div>
+</section>
+
+<footer><span>望際回家 · 竹山民宿　南投縣民宿 633 號</span><span>鄰近景點照片來源：南投縣政府觀光處／交通部觀光署　·　© 2025 All rights reserved.</span></footer>
+<script>
+function initCarousel(el){
+  const track=el.querySelector('.carousel-track');
+  const slides=Array.from(el.querySelectorAll('.carousel-slide'));
+  const dotsWrap=el.querySelector('.carousel-dots');
+  let idx=0,timer=null;
+  slides.forEach((_,i)=>{const b=document.createElement('button');b.className='carousel-dot'+(i===0?' active':'');b.setAttribute('aria-label','第 '+(i+1)+' 張');b.addEventListener('click',()=>{go(i);reset();});dotsWrap.appendChild(b);});
+  const dots=Array.from(dotsWrap.children);
+  function go(i){idx=(i+slides.length)%slides.length;track.style.transform='translateX(-'+(idx*100)+'%)';dots.forEach((d,j)=>d.classList.toggle('active',j===idx));}
+  function next(){go(idx+1);}function prev(){go(idx-1);}
+  function start(){timer=setInterval(next,4000);}function reset(){clearInterval(timer);start();}
+  el.querySelector('.next').addEventListener('click',()=>{next();reset();});
+  el.querySelector('.prev').addEventListener('click',()=>{prev();reset();});
+  let x0=null;
+  track.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+  track.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){dx<0?next():prev();reset();}x0=null;});
+  el.addEventListener('mouseenter',()=>clearInterval(timer));
+  el.addEventListener('mouseleave',start);
+  start();
+}
+document.querySelectorAll('.carousel').forEach(initCarousel);
+function initVideoCarousel(el){
+  const slides=Array.from(el.querySelectorAll('.vslide'));
+  const videos=slides.map(s=>s.querySelector('video'));
+  const dotsWrap=el.querySelector('.vc-dots');
+  let idx=0;
+  slides.forEach((_,i)=>{const b=document.createElement('button');b.className='vc-dot'+(i===0?' active':'');b.setAttribute('aria-label','影片 '+(i+1));b.addEventListener('click',()=>go(i));dotsWrap.appendChild(b);});
+  const dots=Array.from(dotsWrap.children);
+  function go(i){i=(i+slides.length)%slides.length;if(i===idx)return;videos[idx].pause();slides[idx].classList.remove('active');dots[idx].classList.remove('active');idx=i;slides[idx].classList.add('active');dots[idx].classList.add('active');const v=videos[idx];try{v.currentTime=0;}catch(e){}v.play().catch(()=>{});}
+  el.querySelector('.vc-next').addEventListener('click',()=>go(idx+1));
+  el.querySelector('.vc-prev').addEventListener('click',()=>go(idx-1));
+  videos.forEach(v=>v.addEventListener('ended',()=>go(idx+1)));
+  videos[0].play().catch(()=>{});
+}
+document.querySelectorAll('.vcarousel').forEach(initVideoCarousel);
+</script>
+</body></html>

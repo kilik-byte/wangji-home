@@ -1,0 +1,7 @@
+# 原始影片素材（已保留較小的 MP4／GIF 衍生檔，故排除大型原檔）
+*.MOV
+*.mov
+
+# 系統檔
+Thumbs.db
+.DS_Store
