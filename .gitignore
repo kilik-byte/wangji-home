@@ -1,6 +1,9 @@
 # 原始影片素材（已保留較小的 MP4／GIF 衍生檔，故排除大型原檔）
 *.MOV
 *.mov
+# 風景資料夾內的原始影片（網頁用壓縮版在 images/video/）
+images/風景/*.mp4
+images/風景/*.MP4
 
 # 系統檔
 Thumbs.db
