@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kilik-byte.github.io/wangji-home/sitemap.xml
+Sitemap: https://www.shihome1639.com.tw/sitemap.xml
