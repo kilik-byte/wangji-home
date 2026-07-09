@@ -375,7 +375,13 @@ footer { background: var(--charcoal); color: rgba(255,255,255,0.38); padding: 2.
     { "@type": "LocationFeatureSpecification", "name": "景觀陽台", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "冷暖空調", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "含早餐", "value": true }
-  ]
+  ],
+  "sameAs": [ "https://www.facebook.com/shihome1639/" ],
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": "https://www.booking-owlnest.com/chushanview",
+    "name": "線上即時訂房"
+  }
 }
 </script>
 </head>
@@ -390,7 +396,8 @@ footer { background: var(--charcoal); color: rgba(255,255,255,0.38); padding: 2.
   <a href="#booking" onclick="closeMenu()">訂房資訊</a>
   <a href="#nearby" onclick="closeMenu()">鄰近景點</a>
   <a href="#traffic" onclick="closeMenu()">交通指引</a>
-  <a href="tel:0966581873" style="color:var(--gold);margin-top:0.5rem">☎ 立即電話訂房</a>
+  <a href="https://www.booking-owlnest.com/chushanview" target="_blank" rel="noopener" onclick="closeMenu()" style="color:var(--gold);margin-top:0.5rem">🛏 線上即時訂房</a>
+  <a href="tel:0966581873" style="color:var(--cream)">☎ 電話訂房</a>
 </div>
 
 <!-- NAV -->
@@ -403,7 +410,7 @@ footer { background: var(--charcoal); color: rgba(255,255,255,0.38); padding: 2.
     <li><a href="#nearby">鄰近景點</a></li>
     <li><a href="#traffic">交通指引</a></li>
   </ul>
-  <button class="nav-book" onclick="window.location='#booking'">立即訂房</button>
+  <a href="https://www.booking-owlnest.com/chushanview" target="_blank" rel="noopener" class="nav-book" style="display:inline-block;text-decoration:none;">線上訂房</a>
   <div class="nav-hamburger" id="hamburger">
     <span></span><span></span><span></span>
   </div>
@@ -693,6 +700,7 @@ footer { background: var(--charcoal); color: rgba(255,255,255,0.38); padding: 2.
   <div class="booking-header">
     <div class="section-tag reveal">RESERVATION · 訂房資訊</div>
     <h2 class="booking-header-title reveal">預約你的山居時光</h2>
+    <div class="reveal" style="margin-top:1.6rem;"><a href="https://www.booking-owlnest.com/chushanview" target="_blank" rel="noopener" class="btn-primary" style="background:var(--forest);">線上即時訂房 · 查看空房 →</a></div>
   </div>
   <div class="booking-grid">
     <div class="booking-card reveal">
@@ -876,7 +884,8 @@ footer { background: var(--charcoal); color: rgba(255,255,255,0.38); padding: 2.
       </div>
     </div>
     <div class="cta-btns reveal">
-      <a href="tel:0966581873" class="btn-gold">立即電話訂房</a>
+      <a href="https://www.booking-owlnest.com/chushanview" target="_blank" rel="noopener" class="btn-gold">線上即時訂房</a>
+      <a href="tel:0966581873" class="btn-ghost-light">電話訂房</a>
       <a href="https://line.naver.jp/ti/p/~0966581873" target="_blank" class="btn-ghost-light">LINE 聯絡</a>
     </div>
   </div>
